@@ -89,7 +89,7 @@
       mapPreview.classList.add("open");
       if (!mapFrame.src) {
         const address = "Buffet Kasa de Campo, Alameda dos Palmeiras, Residencial Iporã, Mairiporã - SP";
-        mapFrame.src = `https://maps.google.com/maps?q=${encodeURIComponent(address)}&output=embed`;
+        mapFrame.src = `https://maps.google.com/maps?q=${encodeURIComponent(address)}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
       }
     } else mapPreview.classList.remove("open");
   });

@@ -21,7 +21,7 @@
     <button class="cart-shortcut" id="openCart" type="button" aria-label="Abrir carrinho; 0 itens"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.4L22 8H6M10 20h.01M18 20h.01"/></svg><span class="cart-badge" id="cartBadge" aria-live="polite">0</span></button>
     <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
     <nav id="nav">
-      <a href="#casal">Nossa história</a><a href="#galeria">Nosso espaço</a><a href="#cerimonia">Cerimônia</a><a href="#recepcao">Recepção</a><a href="#presentes">Presentes</a><a href="#rsvp" class="nav-cta">Confirmar presença</a>
+      <a href="#casal">Nossa história</a><a href="#galeria">Como chegar</a><a href="#cerimonia">Cerimônia</a><a href="#recepcao">Recepção</a><a href="#presentes">Presentes</a><a href="#rsvp" class="nav-cta">Confirmar presença</a>
     </nav>
   </header>
 
@@ -29,12 +29,11 @@
     <section class="hero" id="inicio" data-backdrop="assets/images/kasa-recepcao.png">
       <div class="hero-frame"><div class="hero-photo"></div><div class="hero-shade"></div>
       <div class="hero-content">
-        <span class="eyebrow light">NOSSO AMOR, NOSSO LUGAR, NOSSO DIA</span>
         <h1>Milene <em>&</em> Gustavo</h1>
-        <p class="hero-date">19 <i>·</i> 11 <i>·</i> 2027</p><p class="hero-time">Cerimônia às 15h · Kasa de Campo · Mairiporã</p>
-        <a class="round-link" href="#boas-vindas" aria-label="Conheça nosso casamento">↓</a>
+        <p class="hero-date">19 de novembro de 2027 · 15h</p>
+        <p class="hero-time">Buffet Kasa de Campo · Mairiporã/SP</p>
+        <div class="hero-actions"><a class="hero-link" href="#galeria">Como chegar</a><a class="hero-link hero-link-light" href="#presentes">Lista de presentes</a></div>
       </div>
-      <div class="hero-side">NOSSO GRANDE DIA</div>
       <svg class="hero-edge" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 44 L19 41 L31 46 L47 35 L58 40 L73 31 L88 39 L101 37 L116 49 L129 43 L144 46 L161 34 L174 41 L190 38 L205 50 L219 46 L232 51 L248 37 L263 42 L276 33 L292 41 L307 39 L321 48 L338 43 L354 47 L371 36 L384 41 L399 32 L414 40 L429 38 L446 51 L462 46 L477 49 L492 37 L506 40 L521 34 L536 43 L550 39 L564 51 L579 44 L593 47 L609 34 L624 40 L639 32 L655 41 L669 39 L683 49 L699 44 L714 52 L729 38 L744 42 L758 35 L773 43 L789 40 L804 51 L819 46 L833 49 L849 36 L863 42 L879 33 L894 41 L908 38 L923 50 L938 44 L952 48 L967 35 L982 40 L997 32 L1011 41 L1026 39 L1042 51 L1056 45 L1071 49 L1087 37 L1101 42 L1117 34 L1132 43 L1147 40 L1162 52 L1177 46 L1192 49 L1208 36 L1222 41 L1238 33 L1253 42 L1268 39 L1283 50 L1298 45 L1314 49 L1329 37 L1345 42 L1360 34 L1376 43 L1391 39 L1407 49 L1421 44 L1440 46 L1440 90 L0 90 Z"/></svg></div>
     </section>
 
@@ -65,69 +64,38 @@
       </div>
     </section>
 
-    <section class="editorial-break section-pad" data-backdrop="assets/images/kasa-ambiente-4.png">
-      <div class="editorial-copy reveal"><span class="eyebrow">DETALHES QUE NOS INSPIRAM</span><h2>Beleza nas coisas <em>simples.</em></h2><p>Flores, encontros demorados e uma mesa cheia de boas histórias: são esses pequenos detalhes que imaginamos para celebrar ao lado de vocês.</p></div>
-      <figure class="editorial-photo editorial-bouquet reveal"><img src="assets/images/kasa-jardins.png" alt="Jardim do Kasa de Campo preparado para receber uma cerimônia" loading="lazy"><figcaption>O jardim da cerimônia</figcaption></figure>
-      <figure class="editorial-photo editorial-detail reveal"><img src="assets/images/kasa-ambiente-6.png" alt="Área coberta do Kasa de Campo iluminada para uma celebração" loading="lazy"><figcaption>Um espaço para celebrar</figcaption></figure>
-    </section>
-
-    <section class="story-scroll" id="galeria" data-backdrop="assets/images/kasa-jardins.png" aria-label="Nosso espaço">
-      <div class="story-track">
-        <div class="story-stage">
-          <div class="story-bg">
-            <img class="story-img on" src="assets/images/kasa-jardins.png" alt="Jardim do Kasa de Campo preparado para uma cerimônia ao ar livre">
-            <img class="story-img" src="assets/images/kasa-recepcao.png" alt="Salão do Kasa de Campo com mesas preparadas para a recepção">
-            <img class="story-img" src="assets/images/kasa-ambiente-4.png" alt="Salão de madeira e decoração do Kasa de Campo">
+    <section class="event-section section-pad location-section" id="galeria" data-backdrop="assets/images/kasa-jardins.png" aria-label="Como chegar ao local">
+      <div class="event-card location-card">
+        <span class="eyebrow">COMO CHEGAR</span>
+        <h2>Buffet Kasa de Campo</h2>
+        <div class="location-details" id="cerimonia" data-backdrop="assets/images/kasa-jardins.png">
+          <p class="location-date">19 de novembro de 2027 · 15h</p>
+          <p class="location-note">Cerimônia e recepção no mesmo espaço.</p>
+          <address>Alameda dos Palmeiras · Residencial Iporã<br>Mairiporã – SP · CEP 07600-000</address>
+        </div>
+        <div class="location-map" id="recepcao" data-backdrop="assets/images/kasa-ambiente-4.png">
+          <div class="map-preview open" id="mapPreview">
+            <iframe src="https://maps.google.com/maps?q=Buffet%20Kasa%20de%20Campo%2C%20Alameda%20dos%20Palmeiras%20-%20Residencial%20Ipor%C3%A3%2C%20Mairipor%C3%A3%20-%20SP%2C%2007600-000&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed" title="Google Maps: Buffet Kasa de Campo, Mairiporã" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
           </div>
-          <div class="story-veil"></div>
-          <div class="story-copy">
-            <div><span class="eyebrow light">NOSSO REFÚGIO PARA CELEBRAR</span>
-            <h2>Entre o verde e a serra, <em>o nosso sim.</em></h2></div>
-            <ol class="story-captions">
-              <li class="on"><small>01 · Cerimônia</small><p>O jardim onde vamos dizer sim</p></li>
-              <li><small>02 · Recepção</small><p>O salão da nossa celebração</p></li>
-              <li><small>03 · Ambiente</small><p>Madeira, luz e natureza ao redor</p></li>
-            </ol>
+          <div class="location-actions">
+            <button class="button button-dark" id="showMap" type="button" aria-expanded="true" aria-controls="mapPreview">Ocultar mapa <span>⌃</span></button>
+            <a class="button map-external" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Buffet+Kasa+de+Campo%2C+Alameda+dos+Palmeiras%2C+Residencial+Ipor%C3%A3%2C+Mairipor%C3%A3%2C+SP">Traçar rota no Google Maps <span>↗</span></a>
           </div>
-          <div class="story-progress"><span></span></div>
-          <div class="story-count"><b>01</b> / 03</div>
         </div>
       </div>
-      <p class="venue-credit">Imagens do espaço: <a href="https://buffetkasadecampo.com.br/" target="_blank" rel="noopener">Buffet Kasa de Campo</a>.</p>
-    </section>
-
-    <section class="event-section section-pad" id="cerimonia" data-backdrop="assets/images/kasa-jardins.png">
-      <div class="event-card reveal">
-        <span class="eyebrow">O GRANDE MOMENTO</span><div class="event-icon">✧</div><h2>Cerimônia</h2>
-        <p class="event-description">Será uma alegria ter vocês conosco para celebrar este momento tão especial.</p>
-        <div class="event-detail"><strong>19 de novembro de 2027</strong><span>Às 15h</span><span>Buffet Kasa de Campo · Alameda dos Palmeiras, Residencial Iporã, Mairiporã – SP</span></div>
-        <button class="button button-dark" id="showMap" type="button" aria-expanded="false" aria-controls="mapPreview">Visualizar mapa <span>⌄</span></button>
-        <div class="map-preview" id="mapPreview" hidden><iframe title="Mapa do Buffet Kasa de Campo em Mairiporã" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
-        <a class="button map-external" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Buffet+Kasa+de+Campo%2C+Alameda+dos+Palmeiras%2C+Mairipor%C3%A3%2C+SP">Abrir no Google Maps <span>↗</span></a>
-      </div>
-    </section>
-
-    <section class="reception section-pad" id="recepcao" data-backdrop="assets/images/kasa-ambiente-4.png">
-      <figure class="reception-photo reveal"><img src="assets/images/kasa-recepcao.png" alt="Salão do Kasa de Campo preparado para uma recepção" loading="lazy"><figcaption>Espaço de recepção do Buffet Kasa de Campo.</figcaption></figure>
-      <div class="reception-copy reveal"><span class="eyebrow">DEPOIS DO SIM</span><h2>Recepção</h2><p>Depois da cerimônia, vamos comemorar juntos no Kasa de Campo, em meio ao verde e ao clima acolhedor de Mairiporã.</p><div class="notice">Esperamos vocês para brindar, compartilhar uma boa refeição e celebrar esse novo capítulo.</div></div>
     </section>
 
     <section class="gifts section-pad" id="presentes" data-backdrop="assets/images/kasa-recepcao.png">
-      <div class="section-heading reveal"><span class="eyebrow">UM PRESENTE PARA O NOSSO LAR</span><h2>Ajude a montar <em>o nosso cantinho</em></h2><p>Escolhemos itens que farão parte da nossa casa. Os valores promocionais abaixo são referências de ofertas consultadas em 17/12/2026, principalmente no Pix, e podem mudar. Ao presentear, você contribui com o valor indicado; não há compra ou entrega de produtos pelo site.</p></div>
+      <div class="section-heading reveal"><h2>Lista de presentes</h2></div>
       <div class="gift-grid">
-        <article class="gift-card reveal"><img class="gift-product-photo" src="https://a-static.mlcdn.com.br/420x420/sofa-retratil-e-reclinavel-3-lugares-com-molas-200m-livia-suede-cinza-adonai-estofados/adonaiestofados/1790/f8856a6e583045cb8f8cdf4229dd8c5b.jpeg" alt="Sofá retrátil e reclinável de três lugares" loading="lazy"><span class="gift-category">SALA DE ESTAR</span><h3>Sofá de 3 lugares</h3><p>Para tardes tranquilas, filmes e conversas sem pressa.</p><div class="gift-price"><del>R$ 1.499,90</del><strong>R$ 1.029,51</strong><small>referência promocional no Pix</small></div><a class="gift-source" href="https://www.magazineluiza.com.br/sofa-retratil-e-reclinavel-3-lugares-com-molas-200m-livia-suede-cinza-adonai-estofados/p/hghbg2be2e/mo/msof/" target="_blank" rel="noopener">Ver produto de referência ↗</a><button class="button gift-button" data-gift-id="sofa-3-lugares" data-value="1029.51" data-name="Sofá de 3 lugares">Presentear</button></article>
-        <article class="gift-card reveal"><img class="gift-product-photo" src="https://a-static.mlcdn.com.br/420x420/conjunto-sala-de-jantar-mesa-tampo-de-vidro-4-cadeiras-anne-madesa/madesamoveis/xlmdja049999f9sl/a520f283db2fa0c3dc5a1626f5002dab.jpeg" alt="Conjunto de mesa de jantar com quatro cadeiras" loading="lazy"><span class="gift-category">SALA DE JANTAR</span><h3>Conjunto de mesa de jantar</h3><p>Um lugar à mesa para receber quem a gente ama.</p><div class="gift-price"><del>R$ 961,99</del><strong>R$ 769,59</strong><small>referência promocional no Pix</small></div><a class="gift-source" href="https://www.magazineluiza.com.br/conjunto-sala-de-jantar-mesa-tampo-de-vidro-4-cadeiras-anne-madesa/p/cde51bh33h/mo/ms4j/?seller_id=madesamoveis" target="_blank" rel="noopener">Ver produto de referência ↗</a><button class="button gift-button" data-gift-id="mesa-jantar" data-value="769.59" data-name="Conjunto de mesa de jantar">Presentear</button></article>
-        <article class="gift-card reveal"><img class="gift-product-photo" src="https://a-static.mlcdn.com.br/420x420/micro-ondas-midea-20l-mastercook-branco-127v-mhp20b1/continentalcenter/172013011406100011/075af448799fc0200bcdb37868bce0e6.jpg" alt="Micro-ondas Midea branco de 20 litros" loading="lazy"><span class="gift-category">COZINHA</span><h3>Micro-ondas</h3><p>Praticidade para a rotina e para as receitas da casa.</p><div class="gift-price"><del>R$ 532,22</del><strong>R$ 409,00</strong><small>referência promocional no Pix</small></div><a class="gift-source" href="https://www.magazineluiza.com.br/micro-ondas-midea-20l-mastercook-branco-127v-mhp20b1/p/dgk7c7g9b5/ed/mond/?seller_id=continentalcenter" target="_blank" rel="noopener">Ver produto de referência ↗</a><button class="button gift-button" data-gift-id="microondas" data-value="409" data-name="Micro-ondas">Presentear</button></article>
-        <article class="gift-card reveal"><img class="gift-product-photo" src="https://a-static.mlcdn.com.br/420x420/smart-tv-40-polegadas-philco-led-roku-ptv40m9gr2cgb-bivolt/negociunoficial/11514/a407cfce62a9ca56164868c6a9d98182.jpeg" alt="Smart TV Philco de 40 polegadas" loading="lazy"><span class="gift-category">SALA DE ESTAR</span><h3>TV de 40 polegadas</h3><p>Para nossas noites de filme e maratonas a dois.</p><div class="gift-price"><del>R$ 1.449,00</del><strong>R$ 1.376,55</strong><small>referência promocional no Pix</small></div><a class="gift-source" href="https://www.magazineluiza.com.br/smart-tv-40-polegadas-philco-led-roku-ptv40m9gr2cgb-bivolt/p/jae9873836/et/elit/?seller_id=negociunoficial" target="_blank" rel="noopener">Ver produto de referência ↗</a><button class="button gift-button" data-gift-id="tv-40" data-value="1376.55" data-name="TV de 40 polegadas">Presentear</button></article>
-        <article class="gift-card reveal"><img class="gift-product-photo" src="https://a-static.mlcdn.com.br/420x420/fogao-5-bocas-monaco-top-glass-automatico-mesa-de-vidro-atlas/gazinshop/16509/2896aea6e275627b0b1fd5ff632737a5.jpg" alt="Fogão Atlas Mônaco de cinco bocas" loading="lazy"><span class="gift-category">COZINHA</span><h3>Fogão de 5 bocas</h3><p>Para preparar as receitas que vão virar tradição.</p><div class="gift-price"><del>R$ 1.266,56</del><strong>R$ 1.139,90</strong><small>referência promocional no Pix</small></div><a class="gift-source" href="https://www.magazineluiza.com.br/fogao-5-bocas-monaco-top-glass-automatico-mesa-de-vidro-atlas/p/ch7ef4kak1/ed/fg5b/" target="_blank" rel="noopener">Ver produto de referência ↗</a><button class="button gift-button" data-gift-id="fogao-5-bocas" data-value="1139.90" data-name="Fogão de 5 bocas">Presentear</button></article>
-        <article class="gift-card reveal"><img class="gift-product-photo" src="https://a-static.mlcdn.com.br/420x420/rack-suspenso-para-painel-ou-tv-ate-55-polegadas-2-portas-110m-off-white-edn/esplanadamoveis/11802/c6dd14434cab086ce8c45cf96a8de95f.jpeg" alt="Rack suspenso off white para sala" loading="lazy"><span class="gift-category">SALA DE ESTAR</span><h3>Rack suspenso</h3><p>Para organizar a sala e completar nosso cantinho.</p><div class="gift-price"><del>R$ 205,75</del><strong>R$ 179,00</strong><small>referência promocional no Pix</small></div><a class="gift-source" href="https://www.magazineluiza.com.br/rack-suspenso-para-painel-ou-tv-ate-55-polegadas-2-portas-110m-off-white-edn/p/bed110g3gc/mo/rkcp/" target="_blank" rel="noopener">Ver produto de referência ↗</a><button class="button gift-button" data-gift-id="rack-suspenso" data-value="179" data-name="Rack suspenso">Presentear</button></article>
-        <article class="gift-card reveal"><img class="gift-product-photo" src="https://a-static.mlcdn.com.br/420x420/balcao-de-cozinha-gabinete-para-pia-120cm-paris-multimoveis-mp2215/multimoveis2/mp2215-558/85f5b42d1a25ad0bb16465e2b361d2bd.jpeg" alt="Balcão de cozinha branco e amadeirado para pia" loading="lazy"><span class="gift-category">COZINHA</span><h3>Balcão para pia</h3><p>Mais espaço para guardar utensílios e preparar refeições.</p><div class="gift-price"><del>R$ 579,99</del><strong>R$ 339,99</strong><small>referência promocional no Pix</small></div><a class="gift-source" href="https://www.magazineluiza.com.br/balcao-de-cozinha-gabinete-para-pia-120cm-paris-multimoveis-mp2215/p/kb2139dka9/mo/gcbc/" target="_blank" rel="noopener">Ver produto de referência ↗</a><button class="button gift-button" data-gift-id="balcao-pia" data-value="339.99" data-name="Balcão para pia">Presentear</button></article>
-        <article class="gift-card reveal"><img class="gift-product-photo" src="https://a-static.mlcdn.com.br/420x420/guarda-roupa-casal-flash-ii-6-portas-2-gavetas-amendola-touch-demobile/panoramamoveis/94816/22a239cafd0f8df164350551bd260e09.jpg" alt="Armário de seis portas para o quarto" loading="lazy"><span class="gift-category">QUARTO</span><h3>Armário de 6 portas</h3><p>Para guardar roupas, planos e lembranças da vida a dois.</p><div class="gift-price"><del>R$ 616,75</del><strong>R$ 536,57</strong><small>referência promocional no Pix</small></div><a class="gift-source" href="https://www.magazineluiza.com.br/guarda-roupa-casal-flash-ii-6-portas-2-gavetas-amendola-touch-demobile/p/bd5d67gegb/mo/guro/?seller_id=panoramamoveis" target="_blank" rel="noopener">Ver produto de referência ↗</a><button class="button gift-button" data-gift-id="armario-6-portas" data-value="536.57" data-name="Armário de 6 portas">Presentear</button></article>
-      </div>
-      
-      <div class="pix-panel reveal">
-        <div><span class="eyebrow">PIX DIRETO</span><h3>Uma contribuição, do seu jeito.</h3><p>Esta opção copia a chave Pix para uma transferência avulsa, fora do carrinho. Ela não registra a contribuição no site nem confirma o pagamento. Para uma experiência integrada com Pix e cartão, será necessário conectar o checkout ao provedor dos noivos.</p></div>
-        <div class="pix-action"><div class="pix-key" id="pixKey">CHAVE PIX A CONFIGURAR</div><button class="button button-dark" id="copyPix">Copiar chave Pix</button><small id="pixFeedback">A chave ainda não foi cadastrada.</small></div>
+        <article class="gift-card reveal"><span class="gift-category">SALA DE ESTAR</span><h3>Sofá de 3 lugares</h3><div class="gift-price"><strong>R$ 1.029,51</strong></div><button class="button gift-button" data-gift-id="sofa-3-lugares" data-value="1029.51" data-name="Sofá de 3 lugares">Presentear</button></article>
+        <article class="gift-card reveal"><span class="gift-category">SALA DE JANTAR</span><h3>Conjunto de mesa de jantar</h3><div class="gift-price"><strong>R$ 769,59</strong></div><button class="button gift-button" data-gift-id="mesa-jantar" data-value="769.59" data-name="Conjunto de mesa de jantar">Presentear</button></article>
+        <article class="gift-card reveal"><span class="gift-category">COZINHA</span><h3>Micro-ondas</h3><div class="gift-price"><strong>R$ 409,00</strong></div><button class="button gift-button" data-gift-id="microondas" data-value="409" data-name="Micro-ondas">Presentear</button></article>
+        <article class="gift-card reveal"><span class="gift-category">SALA DE ESTAR</span><h3>TV de 40 polegadas</h3><div class="gift-price"><strong>R$ 1.376,55</strong></div><button class="button gift-button" data-gift-id="tv-40" data-value="1376.55" data-name="TV de 40 polegadas">Presentear</button></article>
+        <article class="gift-card reveal"><span class="gift-category">COZINHA</span><h3>Fogão de 5 bocas</h3><div class="gift-price"><strong>R$ 1.139,90</strong></div><button class="button gift-button" data-gift-id="fogao-5-bocas" data-value="1139.90" data-name="Fogão de 5 bocas">Presentear</button></article>
+        <article class="gift-card reveal"><span class="gift-category">SALA DE ESTAR</span><h3>Rack suspenso</h3><div class="gift-price"><strong>R$ 179,00</strong></div><button class="button gift-button" data-gift-id="rack-suspenso" data-value="179" data-name="Rack suspenso">Presentear</button></article>
+        <article class="gift-card reveal"><span class="gift-category">COZINHA</span><h3>Balcão para pia</h3><div class="gift-price"><strong>R$ 339,99</strong></div><button class="button gift-button" data-gift-id="balcao-pia" data-value="339.99" data-name="Balcão para pia">Presentear</button></article>
+        <article class="gift-card reveal"><span class="gift-category">QUARTO</span><h3>Armário de 6 portas</h3><div class="gift-price"><strong>R$ 536,57</strong></div><button class="button gift-button" data-gift-id="armario-6-portas" data-value="536.57" data-name="Armário de 6 portas">Presentear</button></article>
       </div>
     </section>
 

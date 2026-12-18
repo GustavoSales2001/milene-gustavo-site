@@ -1,0 +1,150 @@
+/* Tema Kasa de Campo: verde-oliva, madeira e creme. Carregado depois do style.css. */
+:root{--olive:#4a5240;--olive-d:#2f3627;--sage:#e9ebe1;--cream:#f8f6f0;--sand:#efe9dd;--wood:#8b6b4a;--ink:#25271f;--mute:#666a5c;--line:#d9d6c8}
+html{scroll-padding-top:72px}
+body{background:var(--cream)!important;color:var(--ink);font-family:"Jost",sans-serif;font-weight:300;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3{letter-spacing:-.01em}
+::selection{background:var(--olive);color:#fff}
+
+/* fundo fixo desligado: seções lisas, fotos só onde importam */
+.site-backdrop{display:none!important}
+main>section:not(.hero){backdrop-filter:none!important;background-image:none!important}
+main>section.welcome,main>section.couple,main>section.venue-gallery,main>section.reception,main>section.rsvp{background-color:var(--cream)!important}
+main>section.editorial-break,main>section.gifts{background-color:var(--sand)!important}
+main>section.event-section{background-color:var(--sage)!important}
+main>section.countdown-section,main>section.message-section{background-color:var(--olive-d)!important}
+.welcome-copy-block,.reception-copy,.rsvp-intro,.rsvp-form{background:transparent!important;padding:0!important}
+.rsvp-intro{padding:0!important}
+.welcome{max-width:none;display:grid;grid-template-columns:.9fr 1.1fr;gap:9%;align-items:center;text-align:left;padding-top:140px;padding-bottom:140px}
+.welcome-photo img{width:100%;height:min(640px,70vw);object-fit:cover;display:block}
+.welcome-copy{margin-left:0;margin-right:0}
+.section-pad{padding-top:140px;padding-bottom:140px}
+
+/* ornamentos unicode removidos, filete fino no lugar */
+.ornament,.event-icon,.rsvp-flower,.hero-side,.sparkle,.hero-edge{display:none!important}
+.eyebrow{font-size:12px;letter-spacing:.28em;color:var(--wood);font-weight:500;display:inline-flex;align-items:center;gap:14px}
+.eyebrow:before{content:"";width:32px;height:1px;background:currentColor;opacity:.6}
+.section-heading .eyebrow,.event-card .eyebrow,.countdown-inner .eyebrow,.message-card .eyebrow{justify-content:center}
+.eyebrow.light{color:#d9c8a8}
+
+/* tipografia */
+.welcome h2,.section-heading h2,.event-card h2,.reception h2,.rsvp h2,.editorial-copy h2,.story-note h3,.message-card h2,.countdown-inner h2{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:clamp(42px,5.4vw,72px);line-height:1.04;color:var(--olive-d)}
+.welcome h2 em,.section-heading h2 em,.story-note h3 em,.rsvp h2 em,.editorial-copy h2 em,.venue-gallery .section-heading h2 em{color:var(--wood);font-style:italic}
+.welcome-copy,.section-heading p,.rsvp-intro>p,.story-note p,.editorial-copy p,.event-description,.reception-copy p{font-size:17px;line-height:1.8;color:var(--mute);font-style:normal;font-family:"Jost",sans-serif}
+.small-copy{font-size:16px}
+.signature,.signature span{color:var(--wood)}
+.button{font-size:12px;letter-spacing:.18em;padding:16px 28px;border-color:var(--olive);color:var(--olive);border-radius:0}
+.button:hover{background:var(--olive);color:#fff;transform:none}
+.button-dark{background:var(--olive);border-color:var(--olive);color:#fff}
+.button-dark:hover{background:var(--olive-d);border-color:var(--olive-d)}
+.button-light{background:var(--cream);border-color:var(--cream);color:var(--olive-d)}
+.button-light:hover{background:#fff;color:var(--olive-d)}
+.text-button{font-size:12px}
+
+/* navegação */
+.topbar{height:72px;background:transparent!important;border-bottom:1px solid transparent;backdrop-filter:none;color:#fff;transition:background .4s,color .4s,border-color .4s}
+body.scrolled .topbar{background:rgba(248,246,240,.96)!important;color:var(--olive-d);border-bottom-color:var(--line);backdrop-filter:blur(10px)}
+.topbar nav{font-size:12px;letter-spacing:.16em}
+.topbar nav a:hover{color:var(--wood)}
+.nav-cta{border-color:currentColor;padding:12px 20px}
+.menu-toggle span{background:currentColor!important}
+.cart-shortcut{color:inherit}
+.cart-badge{background:var(--wood)!important;color:#fff!important}
+@media(max-width:760px){.topbar nav{background:var(--cream)!important;color:var(--olive-d)}}
+
+/* hero */
+.hero{height:100svh!important;min-height:620px!important;background:var(--olive-d)!important}
+.hero-frame{height:100%!important;background:var(--olive-d)!important}
+.hero-photo{display:block!important;background-position:center 40%}
+.hero-shade{background:linear-gradient(180deg,rgba(28,32,22,.45),rgba(28,32,22,.1) 38%,rgba(28,32,22,.7))!important}
+.hero h1{font-family:"Cormorant Garamond",serif;font-weight:300;font-size:clamp(64px,11vw,148px);line-height:.95;letter-spacing:-.02em}
+.hero h1 em{color:#d9c8a8;font-style:italic}
+.hero-date{font-size:16px;letter-spacing:.4em;color:#fff}
+.hero-time{font-size:13px;letter-spacing:.2em;color:#eee6d6}
+.round-link{border-color:#fff9}
+
+/* contagem */
+.countdown-inner h2,.countdown strong{color:#f4efe3!important}
+.countdown-inner h2 em{color:#d9c8a8!important}
+.countdown span,.countdown-inner>p{color:#c9cdbb!important;font-size:12px}
+.countdown>i{color:#8b9578!important}
+.countdown strong{font-size:clamp(40px,6vw,76px);font-weight:300}
+
+/* história, editorial e galeria */
+.story-image,.editorial-photo img,.gallery-photo,.welcome-photo img{border-radius:0}
+.editorial-photo figcaption,.reception-photo figcaption{font-family:"Jost",sans-serif;font-style:normal;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.venue-grid .gallery-photo figcaption{font-family:"Cormorant Garamond",serif;font-size:20px;font-style:italic;text-transform:none;letter-spacing:0;color:#fff}
+.venue-gallery{background:var(--cream)}
+.venue-grid .gallery-photo{box-shadow:none}
+.venue-credit{font-size:12px;color:var(--mute)}
+
+/* cerimônia */
+.event-card{background:var(--cream);border:1px solid var(--line);padding:80px 9%}
+.event-detail{font-size:16px;color:var(--mute)}
+.event-detail strong{font:400 28px "Cormorant Garamond",serif;color:var(--olive-d)}
+.notice{background:var(--sand);border-left-color:var(--wood);font-size:15px;color:var(--mute)}
+
+/* presentes */
+.gift-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.gift-card{background:var(--cream)!important;border:1px solid var(--line)!important;border-radius:0;box-shadow:none!important;padding:0 0 22px!important}
+.gift-card:hover{transform:none;border-color:var(--olive)!important}
+.gift-product-photo{width:100%!important;height:240px!important;margin:0 0 20px!important;padding:22px!important;background:var(--cream)!important;border:0!important;border-bottom:1px solid var(--line)!important;mix-blend-mode:multiply}
+.gift-card>*:not(.gift-product-photo){margin-left:22px;margin-right:22px}
+.gift-category{font-size:11px;letter-spacing:.22em;color:var(--wood)}
+.gift-card h3{font:400 28px/1.15 "Cormorant Garamond",serif;color:var(--olive-d)}
+.gift-card p{font-size:15px;color:var(--mute);min-height:0}
+.gift-price del{display:none}
+.gift-price strong{font:500 26px "Jost",sans-serif;color:var(--olive)}
+.gift-price small{font-size:12px}
+.gift-source{font-size:12px;color:var(--mute)}
+.gift-button{width:calc(100% - 44px)!important}
+.pix-panel{background:var(--olive-d);padding:48px 6%}
+.pix-panel p{font-size:15px}
+.pix-key{font-size:12px}
+
+/* recado e RSVP */
+.message-card,.message-section .message-card{background:transparent!important;padding:0!important}
+.message-card>p{font-size:17px;color:#d6d9c8}
+.message-card textarea{font-size:16px;background:var(--cream)}
+.message-controls select{font-size:14px}
+.disclaimer{display:none!important}
+.rsvp-intro h2{font-size:clamp(42px,5vw,68px)}
+.rsvp-form label,.rsvp-form legend{font-size:13px;letter-spacing:.04em;color:var(--olive)}
+.rsvp-form input:not([type=radio]),.rsvp-form select,.rsvp-form textarea{font-size:16px;border-bottom-color:var(--line)}
+.rsvp-form input:focus,.rsvp-form textarea:focus,.rsvp-form select:focus{border-color:var(--olive)}
+.radio input{accent-color:var(--olive)}
+.form-note,.cart-disclaimer{font-size:13px;color:var(--mute)}
+
+/* carrinho e checkout herdam a paleta */
+.cart-dialog,.cart-panel,.checkout-dialog{background:var(--cream)}
+.cart-heading h3,.checkout-dialog h2{color:var(--olive-d)}
+.cart-toast{background:var(--olive-d)}
+.checkout-payment-note{background:var(--sage)}
+.gift-button.added{background:var(--olive);color:#fff}
+
+/* rodapé e preloader */
+footer{background:var(--olive-d);padding:90px 20px 40px}
+footer p{font-size:20px;color:#d6d9c8}
+.preloader{background:var(--olive-d)}.preloader-mark{color:#f4efe3}.preloader-mark i{color:#d9c8a8}.preloader-line:after{background:#d9c8a8}.preloader small{color:#c9cdbb;font-size:11px}
+.footer-mark i,.brand span{color:#d9c8a8}
+body.scrolled .brand span{color:var(--wood)}
+
+@media(max-width:1100px){.gift-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+  body{font-size:16px}
+  .section-pad{padding-top:88px;padding-bottom:88px}
+  .welcome{grid-template-columns:1fr;gap:36px;padding-top:88px;padding-bottom:88px}
+  .welcome-photo img{height:110vw;max-height:520px}
+  .gift-grid{grid-template-columns:1fr;gap:16px}
+  .gift-product-photo{height:210px!important;width:100%!important;grid-column:auto!important;grid-row:auto!important}
+  .gift-card{display:flex!important}
+  .gift-card>*{grid-column:auto!important}
+  .event-card{padding:56px 7%}
+  .hero h1{font-size:clamp(56px,16vw,92px)}
+}
+@media(max-width:430px){.gift-card{display:flex!important}.gift-product-photo{width:100%!important;height:200px!important;margin:0 0 18px!important;padding:16px!important}}
+
+/* admin */
+.admin-body{background:var(--sage)!important;color:var(--ink)}
+.admin-card{background:var(--cream)!important;border-color:var(--line)!important}
+.admin-tabs button.active{background:var(--olive)!important}
+.admin-metric{background:var(--sand)!important}

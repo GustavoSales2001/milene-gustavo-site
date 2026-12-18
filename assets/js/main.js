@@ -1,5 +1,6 @@
 (() => {
   const cfg = window.WEDDING_CONFIG || {};
+  const apiUrl = path => `${(cfg.apiBaseUrl || "").replace(/\/$/, "")}${path}`;
   const $ = (selector, root = document) => root.querySelector(selector);
   const money = value => Number(value).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
   window.addEventListener("load", () => setTimeout(() => $("#preloader")?.classList.add("done"), 450));
@@ -9,6 +10,28 @@
   const updateTopbar = () => topbar?.classList.toggle("scrolled", window.scrollY > 36);
   updateTopbar();
   window.addEventListener("scroll", updateTopbar, { passive: true });
+  const backdropImages = [...document.querySelectorAll(".site-backdrop img")];
+  const backdropSections = [...document.querySelectorAll("[data-backdrop]")];
+  if ("IntersectionObserver" in window && backdropImages.length > 1) {
+    const visibleSections = new Map();
+    const backdropObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => entry.isIntersecting
+        ? visibleSections.set(entry.target, entry.intersectionRatio)
+        : visibleSections.delete(entry.target));
+      const currentSection = [...visibleSections].sort((a, b) => b[1] - a[1])[0]?.[0];
+      if (!currentSection) return;
+      const path = currentSection.dataset.backdrop;
+      if (backdropImages.some(image => image.classList.contains("is-visible") && new URL(image.src, location.href).pathname.endsWith(path))) return;
+      const nextImage = backdropImages.find(image => !image.classList.contains("is-visible"));
+      if (!nextImage) return;
+      nextImage.onload = () => {
+        nextImage.classList.add("is-visible");
+        backdropImages.filter(image => image !== nextImage).forEach(image => image.classList.remove("is-visible"));
+      };
+      nextImage.src = path;
+    }, { threshold: [0, .1, .25, .4, .6], rootMargin: "-10% 0px -10% 0px" });
+    backdropSections.forEach(section => backdropObserver.observe(section));
+  }
   toggle?.addEventListener("click", () => {
     const open = menu.classList.toggle("open");
     toggle.setAttribute("aria-expanded", String(open));
@@ -18,7 +41,7 @@
     menu.classList.remove("open"); toggle?.setAttribute("aria-expanded", "false");
   }));
 
-  const target = new Date(cfg.weddingDate || "2027-12-04T15:00:00-03:00").getTime();
+  const target = new Date(cfg.weddingDate || "2027-11-19T15:00:00-03:00").getTime();
   function tick() {
     let diff = Math.max(0, target - Date.now());
     const days = Math.floor(diff / 86400000); diff %= 86400000;
@@ -36,7 +59,7 @@
   } else document.querySelectorAll(".reveal").forEach(el => el.classList.add("visible"));
 
   const lightbox = $("#photoLightbox"), lightboxImage = $("#lightboxImage");
-  const galleryPhotos = [...document.querySelectorAll(".gallery-photo")];
+  const galleryPhotos = [...document.querySelectorAll(".gallery-photo[data-full]")];
   let activePhoto = 0;
   function showPhoto(index) {
     activePhoto = (index + galleryPhotos.length) % galleryPhotos.length;
@@ -65,7 +88,7 @@
     if (opening) {
       mapPreview.classList.add("open");
       if (!mapFrame.src) {
-        const address = "Rua Frei Policarpo Van Leeuwem, s/n - Conj. Hab. Ana Paula, Mogi das Cruzes - SP, 08725-400";
+        const address = "Buffet Kasa de Campo, Alameda dos Palmeiras, Residencial Iporã, Mairiporã - SP";
         mapFrame.src = `https://maps.google.com/maps?q=${encodeURIComponent(address)}&output=embed`;
       }
     } else mapPreview.classList.remove("open");
@@ -84,9 +107,24 @@
   const giftButtons = [...document.querySelectorAll(".gift-button")];
   const catalog = new Map(giftButtons.map(button => [button.dataset.giftId, {
     id: button.dataset.giftId, name: button.dataset.name, value: Number(button.dataset.value),
-    icon: button.closest(".gift-card").querySelector(".gift-art svg")
+    icon: button.closest(".gift-card").querySelector(".gift-product-photo")
   }]));
   const cart = [];
+  fetch(apiUrl("/api/gifts")).then(response => response.ok ? response.json() : Promise.reject()).then(gifts => {
+    gifts.forEach(gift => {
+      const button = giftButtons.find(candidate => candidate.dataset.giftId === gift.id);
+      if (!button) return;
+      button.dataset.value = String(gift.amount);
+      const price = button.closest(".gift-card")?.querySelector(".gift-price strong");
+      if (price) price.textContent = money(gift.amount);
+      const item = catalog.get(gift.id);
+      if (item) {
+        item.value = gift.amount;
+        cart.filter(entry => entry.id === gift.id).forEach(entry => { entry.value = gift.amount; entry.name = gift.name; });
+      }
+    });
+    renderCart();
+  }).catch(() => { /* A vitrine estática continua disponível se a API estiver fora. */ });
   const cartDialog = $("#cartDialog");
   const openCart = () => { if (!cartDialog.open) cartDialog.showModal(); };
   $("#openCart")?.addEventListener("click", openCart);
@@ -201,7 +239,22 @@
     totalLine.append(totalLabel, totalValue); summary.append(totalLine);
     const note = $("#giftNote").value.trim();
     $("#checkoutIdentity").textContent = note ? `${giver.value.trim()} · “${note}”` : giver.value.trim();
+    $("#checkoutOrderFeedback").textContent = "";
     $("#checkoutDialog").showModal();
+  });
+  $("#createOrder")?.addEventListener("click", async event => {
+    const button = event.currentTarget, feedback = $("#checkoutOrderFeedback");
+    button.disabled = true; feedback.textContent = "Registrando pedido…";
+    try {
+      const response = await fetch(apiUrl("/api/orders"), {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ giverName: $("#giverName").value.trim(), note: $("#giftNote").value.trim(), items: cart.map(item => ({ id: item.id, quantity: item.quantity, amount: Math.round(item.value * 100) })) })
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Não foi possível registrar o pedido.");
+      feedback.textContent = `Pedido ${result.orderId} registrado. Total ${money(result.total)}. Pagamento pendente; nenhuma cobrança foi iniciada.`;
+    } catch (error) { feedback.textContent = `${error.message} Confira a conexão e tente novamente.`; }
+    finally { button.disabled = false; }
   });
   $("#closeCheckout")?.addEventListener("click", () => $("#checkoutDialog").close());
   $(".checkout-close")?.addEventListener("click", () => $("#checkoutDialog").close());
@@ -230,14 +283,29 @@
     $("#copyMessage").textContent = "Mensagem copiada ✓";
   });
 
+  $("#sendMessage")?.addEventListener("click", async event => {
+    const button = event.currentTarget, feedback = $("#messageFeedback");
+    if (!output.value.trim()) { feedback.textContent = "Escreva uma mensagem antes de enviar."; output.focus(); return; }
+    const name = $("#messageName").value.trim();
+    if (!name) { feedback.textContent = "Informe seu nome para enviar a mensagem."; $("#messageName").focus(); return; }
+    button.disabled = true; feedback.textContent = "Enviando mensagem…";
+    try {
+      const response = await fetch(apiUrl("/api/messages"), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name, body: output.value.trim() }) });
+      const result = await response.json();
+      if (!response.ok || result.saved !== true) throw new Error(result.error || "A mensagem não foi salva.");
+      feedback.textContent = "Mensagem enviada para moderação. Obrigado pelo carinho!"; output.value = ""; $("#charCount").textContent = "0";
+    } catch (error) { feedback.textContent = `${error.message} Tente novamente mais tarde.`; }
+    finally { button.disabled = false; }
+  });
+
   $("#rsvpForm")?.addEventListener("submit", async event => {
     event.preventDefault();
     const form = event.currentTarget, feedback = $("#rsvpFeedback"), submit = form.querySelector('[type="submit"]');
-    if (!cfg.rsvpEndpoint) { feedback.textContent = "O serviço de confirmação ainda não está configurado. Sua resposta não foi armazenada nem enviada."; return; }
+    const endpoint = cfg.rsvpEndpoint || apiUrl("/api/rsvps");
     const data = Object.fromEntries(new FormData(form).entries());
     submit.disabled = true; feedback.textContent = "Enviando sua confirmação…";
     try {
-      const response = await fetch(cfg.rsvpEndpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+      const response = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
       if (!response.ok) throw new Error("Falha no envio");
       const result = await response.json();
       if (result.saved !== true) throw new Error("O servidor não confirmou o armazenamento");
@@ -246,3 +314,5 @@
     finally { submit.disabled = false; }
   });
 })();
+/* Navegação transparente sobre o hero e sólida ao rolar. */
+(() => { const on = () => document.body.classList.toggle("scrolled", window.scrollY > 60); on(); window.addEventListener("scroll", on, { passive: true }); })();

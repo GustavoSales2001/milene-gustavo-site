@@ -1,0 +1,15 @@
+{
+  "name": "milene-gustavo-site",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": ["backend"],
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "npm --workspace backend start",
+    "dev": "npm --workspace backend run dev",
+    "db:generate": "npm --workspace backend run db:generate",
+    "db:migrate": "npm --workspace backend run db:migrate",
+    "db:migrate:dev": "npm --workspace backend run db:migrate:dev",
+    "test": "npm --workspace backend test"
+  }
+}

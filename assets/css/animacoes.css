@@ -102,3 +102,194 @@
   .gifts .gift-card{min-height:0;padding:22px!important}
   .gifts .gift-card h3{min-height:0}
 }
+
+/* Foto do jardim visível nos intervalos entre os cartões claros. */
+main>section.location-section,
+main>section.gifts{
+  position:relative;
+  isolation:isolate;
+  background-color:transparent!important;
+  background-image:none!important;
+}
+main>section.location-section::before,
+main>section.gifts::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  opacity:0;
+  background-position:center 48%;
+  background-size:cover;
+  background-repeat:no-repeat;
+  transform:scale(1.035);
+  transition:opacity 1.1s ease,transform 1.8s ease;
+  pointer-events:none;
+}
+main>section.location-section::before{
+  background-image:linear-gradient(rgba(247,244,239,.28),rgba(247,244,239,.28)),url("../images/Imagem%20do%20ChatGPT%2025%20de%20nov.%20de%202026,%2009_00_18.webp");
+}
+main>section.gifts::before{
+  background-image:linear-gradient(rgba(247,244,239,.28),rgba(247,244,239,.28)),url("../images/kasa-jardins.png");
+}
+main>section.location-section.background-active::before,
+main>section.gifts.background-active::before{
+  opacity:1;
+  transform:scale(1);
+}
+main>section.location-section>* ,
+main>section.gifts>*{
+  position:relative;
+  z-index:1;
+}
+.location-card{
+  background:rgba(250,248,243,.94)!important;
+  border-color:rgba(255,255,255,.72)!important;
+  box-shadow:0 24px 70px rgba(30,38,27,.2)!important;
+  backdrop-filter:blur(7px);
+}
+.gifts .section-heading{
+  max-width:none;
+  padding:0;
+  background:transparent;
+  border:0;
+  box-shadow:none;
+  margin-bottom:46px;
+}
+.gifts .section-heading h2{color:#f8f6f0;text-shadow:0 2px 18px rgba(29,35,25,.6)}
+.gifts .gift-card{
+  background:rgba(250,248,243,.94)!important;
+  border-color:rgba(255,255,255,.72)!important;
+  box-shadow:0 12px 34px rgba(30,38,27,.16)!important;
+  backdrop-filter:blur(6px);
+}
+.gifts .gift-card:hover{
+  box-shadow:0 18px 42px rgba(30,38,27,.24)!important;
+}
+
+@media(prefers-reduced-motion:reduce){
+  main>section.location-section::before,
+  main>section.gifts::before{transition:none;transform:none}
+}
+
+/* Miniaturas pequenas e específicas, alinhadas ao nome de cada presente. */
+.gifts .gift-summary{
+  display:grid;
+  grid-template-columns:88px minmax(0,1fr);
+  align-items:center;
+  gap:14px;
+  width:100%;
+}
+.gifts .gift-details-trigger{
+  display:block;
+  width:100%;
+  padding:0;
+  border:0;
+  background:transparent;
+  color:inherit;
+  font:inherit;
+  text-align:left;
+  cursor:pointer;
+}
+.gifts .gift-details-trigger:focus-visible{outline:2px solid var(--olive);outline-offset:4px}
+.gifts .gift-product-photo{
+  display:block;
+  width:88px!important;
+  height:88px!important;
+  margin:0!important;
+  padding:4px!important;
+  object-fit:contain;
+  background:#fff!important;
+  border:1px solid rgba(102,87,67,.12)!important;
+  border-radius:6px;
+  mix-blend-mode:normal!important;
+}
+.gifts .gift-copy{min-width:0}
+.gifts .gift-copy .gift-category{display:block}
+.gifts .gift-card-title{display:block;margin-top:5px;font:400 25px/1.12 "Cormorant Garamond",serif;color:var(--olive-d)}
+.gifts .gift-details-hint{display:flex;justify-content:flex-end;align-items:center;gap:7px;margin-top:10px;color:var(--wood);font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.gifts .gift-details-trigger:hover .gift-details-hint span{text-decoration:underline;text-underline-offset:4px}
+.gifts .gift-price,.gifts .gift-button{width:100%}
+@media(max-width:760px){
+  .gifts .gift-summary{grid-template-columns:84px minmax(0,1fr);gap:13px}
+  .gifts .gift-product-photo{width:84px!important;height:84px!important}
+  .gifts .gift-card-title{font-size:23px}
+}
+
+/* Mais espaço e melhores quebras para os textos que acompanham as fotos. */
+.welcome{
+  width:min(100%,1280px);
+  max-width:1280px;
+  margin-inline:auto;
+  padding:140px clamp(30px,4vw,56px);
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:clamp(34px,5vw,72px);
+}
+.welcome-photo{width:100%;height:clamp(460px,44vw,600px)}
+.welcome-photo img{object-position:center 48%}
+.welcome-copy-block{width:100%;max-width:560px;padding:0}
+.welcome-copy-block h2{max-width:17ch;margin:20px 0!important;font-size:clamp(46px,4.6vw,64px)!important;line-height:1.06!important}
+.welcome-copy-block .welcome-copy{max-width:48ch;font-size:16px;line-height:1.85}
+.welcome-copy-block .small-copy{font-size:15px}
+.photo-story{max-width:1200px;margin-inline:auto;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(38px,7vw,96px)}
+.story-image{height:clamp(460px,44vw,610px)}
+.story-note{width:min(100%,520px);padding:18px 0}
+.story-note h3{max-width:15ch;font-size:clamp(42px,4.5vw,60px)!important;line-height:1.06!important}
+.story-note p{max-width:48ch;font-size:15px;line-height:1.85}
+/* As duas fotos editoriais permanecem visíveis mesmo antes das animações JS. */
+.welcome-photo.reveal,.story-image.reveal{opacity:1;transform:none}
+.welcome-photo.mask,.story-image.mask{clip-path:none}
+.welcome-photo img,.story-image img{display:block;width:100%;height:100%;object-fit:cover}
+.welcome-copy-block .signature{line-height:1.5}
+.welcome-copy-block .signature span{margin-top:5px}
+@media(max-width:900px){
+  .welcome{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,42px);padding-inline:30px}
+  .welcome-photo{height:clamp(380px,58vw,500px)}
+  .welcome-copy-block{max-width:520px;margin-inline:auto}
+  .photo-story{grid-template-columns:1fr;gap:26px}
+  .story-image{height:clamp(360px,70vw,560px)}
+  .story-note{max-width:650px;margin-inline:auto}
+}
+@media(max-width:760px){
+  .welcome{width:100%;grid-template-columns:1fr;gap:28px;padding:82px 24px}
+  .welcome-photo{height:clamp(340px,105vw,470px)}
+  .welcome-copy-block{text-align:center}
+  .welcome-copy-block h2{max-width:17ch;margin-inline:auto!important;font-size:clamp(42px,10vw,56px)!important}
+  .welcome-copy-block .welcome-copy{margin-inline:auto}
+  .photo-story{gap:18px}
+  .story-image{height:clamp(320px,100vw,480px)}
+  .story-note{text-align:center}
+  .story-note h3{max-width:17ch;margin-inline:auto}
+  .story-note p{margin-inline:auto}
+}
+
+.gift-detail-dialog{
+  width:min(820px,calc(100% - 32px));
+  max-width:none;
+  max-height:min(88vh,780px);
+  padding:0;
+  overflow:auto;
+  border:1px solid rgba(139,107,74,.28);
+  background:var(--cream);
+  color:var(--ink);
+  box-shadow:0 28px 100px rgba(15,19,13,.42);
+}
+.gift-detail-dialog::backdrop{background:rgba(24,29,22,.68);backdrop-filter:blur(5px)}
+.gift-detail-panel{position:relative;padding:clamp(28px,5vw,58px)}
+.gift-detail-close{position:absolute;top:16px;right:18px;z-index:1;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:var(--cream);color:var(--olive-d);font-size:27px;cursor:pointer}
+.gift-detail-layout{display:grid;grid-template-columns:minmax(190px,.82fr) minmax(0,1.18fr);gap:clamp(26px,5vw,52px);align-items:center}
+.gift-detail-photo-wrap{display:grid;place-items:center;min-height:240px;background:#fff;border:1px solid var(--line)}
+.gift-detail-photo-wrap img{display:block;width:100%;max-height:330px;aspect-ratio:1;object-fit:contain;padding:16px}
+.gift-detail-copy{padding:20px 0}
+.gift-detail-copy h2{margin:12px 0 16px;font:400 clamp(36px,5vw,54px)/1.05 "Cormorant Garamond",serif;color:var(--olive-d)}
+.gift-detail-copy>p{margin:0 0 16px;color:var(--mute);font-size:15px;line-height:1.8}
+.gift-detail-copy .gift-detail-note{color:var(--wood);font-size:12px;letter-spacing:.04em}
+.gift-detail-price{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin:24px 0;padding:15px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--mute);font-size:13px}
+.gift-detail-price strong{color:var(--olive-d);font:500 25px "Jost",sans-serif}
+#giftDetailPresent{width:100%;min-height:50px}
+@media(max-width:600px){
+  .gift-detail-layout{grid-template-columns:1fr;gap:20px}
+  .gift-detail-photo-wrap{min-height:0;max-height:220px}
+  .gift-detail-photo-wrap img{width:min(100%,220px);max-height:220px}
+  .gift-detail-copy{padding:0}
+  .gift-detail-copy h2{font-size:40px}
+}

@@ -109,6 +109,41 @@
     id: button.dataset.giftId, name: button.dataset.name, value: Number(button.dataset.value),
     icon: button.closest(".gift-card").querySelector(".gift-product-photo")
   }]));
+  const giftDetails = {
+    "sofa-3-lugares": ["Um sofá de três lugares para compor a sala e criar um cantinho confortável para conversas, descanso e bons momentos em casa.", "Sala de estar · Conforto e convivência"],
+    "mesa-jantar": ["Um conjunto para reunir todos à mesa nas refeições do dia a dia e nos encontros com família e amigos.", "Sala de jantar · Refeições compartilhadas"],
+    microondas: ["Um aliado para aquecer e preparar refeições com praticidade na rotina da cozinha.", "Cozinha · Praticidade no dia a dia"],
+    "tv-40": ["Uma tela para curtir filmes, séries e programas juntos, na sala ou em outro cantinho da casa.", "Sala de estar · Momentos de lazer"],
+    "fogao-5-bocas": ["Um fogão de cinco bocas para preparar receitas, do almoço cotidiano às ocasiões especiais.", "Cozinha · Novas receitas para compartilhar"],
+    "rack-suspenso": ["Um rack suspenso para organizar a área da televisão e deixar a sala mais funcional.", "Sala de estar · Organização e aconchego"],
+    "balcao-pia": ["Um balcão para compor a área da pia e ajudar a manter utensílios e itens da cozinha organizados.", "Cozinha · Um espaço mais organizado"],
+    "armario-6-portas": ["Um armário de seis portas para guardar roupas e ajudar a manter o quarto em ordem.", "Quarto · Mais espaço para organizar"]
+  };
+  const giftDetailDialog = $("#giftDetailDialog");
+  let selectedGiftButton = null;
+  document.querySelectorAll("[data-gift-detail]").forEach(trigger => trigger.addEventListener("click", () => {
+    const giftId = trigger.dataset.giftDetail;
+    selectedGiftButton = giftButtons.find(button => button.dataset.giftId === giftId);
+    const card = trigger.closest(".gift-card"), photo = card?.querySelector(".gift-product-photo");
+    const details = giftDetails[giftId];
+    if (!selectedGiftButton || !photo || !details || !giftDetailDialog) return;
+    $("#giftDetailImage").src = photo.src;
+    $("#giftDetailImage").alt = photo.alt;
+    $("#giftDetailCategory").textContent = card.querySelector(".gift-category").textContent;
+    $("#giftDetailTitle").textContent = selectedGiftButton.dataset.name;
+    $("#giftDetailDescription").textContent = details[0];
+    $("#giftDetailNote").textContent = details[1];
+    $("#giftDetailPrice").textContent = card.querySelector(".gift-price strong").textContent;
+    giftDetailDialog.showModal();
+  }));
+  $("#closeGiftDetail")?.addEventListener("click", () => giftDetailDialog.close());
+  $("#giftDetailPresent")?.addEventListener("click", () => {
+    if (selectedGiftButton) selectedGiftButton.click();
+    giftDetailDialog.close();
+  });
+  giftDetailDialog?.addEventListener("click", event => {
+    if (event.target === giftDetailDialog) giftDetailDialog.close();
+  });
   const cart = [];
   fetch(apiUrl("/api/gifts")).then(response => response.ok ? response.json() : Promise.reject()).then(gifts => {
     gifts.forEach(gift => {
@@ -260,44 +295,6 @@
   $(".checkout-close")?.addEventListener("click", () => $("#checkoutDialog").close());
   $("#checkoutDialog")?.addEventListener("click", event => { if (event.target === event.currentTarget) event.currentTarget.close(); });
 
-  const templates = {
-    romantica: ["Que o amor de vocês continue sendo abrigo, parceria e alegria em todos os dias. Que essa nova etapa seja repleta de carinho e sonhos realizados. Com muito amor!", "Que nunca faltem motivos para escolher um ao outro, paciência para caminhar juntos e amor para transformar os dias simples em momentos inesquecíveis."],
-    divertida: ["Desejo muito amor, boas risadas, parceria e paciência para decidir o que pedir no jantar! Que a vida a dois seja leve e cheia de histórias incríveis.", "Que nunca faltem amor, bom humor e disposição para dividir a coberta. Felicidades nessa aventura linda que está só começando!"],
-    emocionante: ["É lindo ver duas pessoas escolhendo construir uma vida juntas. Que cada novo capítulo seja ainda mais bonito e que vocês encontrem força um no outro em todos os momentos.", "Que este dia seja apenas o primeiro de infinitas lembranças felizes. Que a caminhada de vocês seja iluminada por respeito, amizade, cuidado e amor verdadeiro."],
-    curta: ["Que a felicidade acompanhe vocês em cada passo. Muito amor nessa nova caminhada!", "Um brinde ao amor, à parceria e a toda a felicidade que ainda está por vir!"],
-    religiosa: ["Que Deus abençoe essa união, ilumine as escolhas de vocês e seja sempre a base desse lar. Que nunca faltem fé, amor, saúde e sabedoria.", "Que Deus esteja presente em cada passo dessa caminhada, fortalecendo o amor e abençoando a família que vocês estão construindo."],
-    amigos: ["Que privilégio fazer parte desse momento! Desejo uma vida cheia de viagens, conquistas, risadas e muito amor. Estamos juntos nessa!", "Amigos, que essa nova fase seja incrível! Que vocês continuem sendo esse time que se apoia, se diverte e cresce junto. Muitas felicidades!"],
-    familia: ["Que a união de vocês seja sempre cercada de amor, respeito e cuidado. Desejamos uma vida abençoada e cheia de momentos felizes. Contem sempre conosco!", "Hoje celebramos não só um casamento, mas o começo de uma nova família. Que nunca faltem união, diálogo, saúde e amor no lar de vocês."]
-  };
-  const output = $("#messageOutput"), loading = $("#messageLoading");
-  $("#generateMessage")?.addEventListener("click", () => {
-    loading.classList.add("active"); output.value = "";
-    const list = templates[$("#messageStyle").value] || templates.romantica;
-    setTimeout(() => { output.value = list[Math.floor(Math.random() * list.length)]; $("#charCount").textContent = output.value.length; loading.classList.remove("active"); }, 500);
-  });
-  output?.addEventListener("input", () => { $("#charCount").textContent = output.value.length; });
-  $("#copyMessage")?.addEventListener("click", async () => {
-    if (!output.value.trim()) { output.focus(); return; }
-    try { await navigator.clipboard.writeText(output.value); }
-    catch { output.select(); document.execCommand("copy"); }
-    $("#copyMessage").textContent = "Mensagem copiada ✓";
-  });
-
-  $("#sendMessage")?.addEventListener("click", async event => {
-    const button = event.currentTarget, feedback = $("#messageFeedback");
-    if (!output.value.trim()) { feedback.textContent = "Escreva uma mensagem antes de enviar."; output.focus(); return; }
-    const name = $("#messageName").value.trim();
-    if (!name) { feedback.textContent = "Informe seu nome para enviar a mensagem."; $("#messageName").focus(); return; }
-    button.disabled = true; feedback.textContent = "Enviando mensagem…";
-    try {
-      const response = await fetch(apiUrl("/api/messages"), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name, body: output.value.trim() }) });
-      const result = await response.json();
-      if (!response.ok || result.saved !== true) throw new Error(result.error || "A mensagem não foi salva.");
-      feedback.textContent = "Mensagem enviada para moderação. Obrigado pelo carinho!"; output.value = ""; $("#charCount").textContent = "0";
-    } catch (error) { feedback.textContent = `${error.message} Tente novamente mais tarde.`; }
-    finally { button.disabled = false; }
-  });
-
   $("#rsvpForm")?.addEventListener("submit", async event => {
     event.preventDefault();
     const form = event.currentTarget, feedback = $("#rsvpFeedback"), submit = form.querySelector('[type="submit"]');
@@ -316,3 +313,21 @@
 })();
 /* Navegação transparente sobre o hero e sólida ao rolar. */
 (() => { const on = () => document.body.classList.toggle("scrolled", window.scrollY > 60); on(); window.addEventListener("scroll", on, { passive: true }); })();
+
+/* Faz a troca suave entre os fundos de Como Chegar e Presentes ao rolar. */
+(() => {
+  const sections = [...document.querySelectorAll("main>section.location-section, main>section.gifts")];
+  if (!("IntersectionObserver" in window) || !sections.length) {
+    sections.forEach(section => section.classList.add("background-active"));
+    return;
+  }
+  const visible = new Map();
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => entry.isIntersecting
+      ? visible.set(entry.target, entry.intersectionRatio)
+      : visible.delete(entry.target));
+    const active = [...visible].sort((a, b) => b[1] - a[1])[0]?.[0];
+    sections.forEach(section => section.classList.toggle("background-active", section === active));
+  }, { threshold: [0, .1, .25, .4, .6], rootMargin: "-10% 0px -10% 0px" });
+  sections.forEach(section => observer.observe(section));
+})();

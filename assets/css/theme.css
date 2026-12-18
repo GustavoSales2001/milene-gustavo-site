@@ -11,7 +11,7 @@ main>section:not(.hero){backdrop-filter:none!important;background-image:none!imp
 main>section.welcome,main>section.couple,main>section.venue-gallery,main>section.reception,main>section.rsvp{background-color:var(--cream)!important}
 main>section.editorial-break,main>section.gifts{background-color:var(--sand)!important}
 main>section.event-section{background-color:var(--sage)!important}
-main>section.countdown-section,main>section.message-section{background-color:var(--olive-d)!important}
+main>section.countdown-section{background-color:var(--olive-d)!important}
 .welcome-copy-block,.reception-copy,.rsvp-intro,.rsvp-form{background:transparent!important;padding:0!important}
 .rsvp-intro{padding:0!important}
 .welcome{max-width:none;display:grid;grid-template-columns:.9fr 1.1fr;gap:9%;align-items:center;text-align:left;padding-top:140px;padding-bottom:140px}
@@ -23,11 +23,11 @@ main>section.countdown-section,main>section.message-section{background-color:var
 .ornament,.event-icon,.rsvp-flower,.hero-side,.sparkle,.hero-edge{display:none!important}
 .eyebrow{font-size:12px;letter-spacing:.28em;color:var(--wood);font-weight:500;display:inline-flex;align-items:center;gap:14px}
 .eyebrow:before{content:"";width:32px;height:1px;background:currentColor;opacity:.6}
-.section-heading .eyebrow,.event-card .eyebrow,.countdown-inner .eyebrow,.message-card .eyebrow{justify-content:center}
+.section-heading .eyebrow,.event-card .eyebrow,.countdown-inner .eyebrow{justify-content:center}
 .eyebrow.light{color:#d9c8a8}
 
 /* tipografia */
-.welcome h2,.section-heading h2,.event-card h2,.reception h2,.rsvp h2,.editorial-copy h2,.story-note h3,.message-card h2,.countdown-inner h2{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:clamp(42px,5.4vw,72px);line-height:1.04;color:var(--olive-d)}
+.welcome h2,.section-heading h2,.event-card h2,.reception h2,.rsvp h2,.editorial-copy h2,.story-note h3,.countdown-inner h2{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:clamp(42px,5.4vw,72px);line-height:1.04;color:var(--olive-d)}
 .welcome h2 em,.section-heading h2 em,.story-note h3 em,.rsvp h2 em,.editorial-copy h2 em,.venue-gallery .section-heading h2 em{color:var(--wood);font-style:italic}
 .welcome-copy,.section-heading p,.rsvp-intro>p,.story-note p,.editorial-copy p,.event-description,.reception-copy p{font-size:17px;line-height:1.8;color:var(--mute);font-style:normal;font-family:"Jost",sans-serif}
 .small-copy{font-size:16px}
@@ -36,8 +36,6 @@ main>section.countdown-section,main>section.message-section{background-color:var
 .button:hover{background:var(--olive);color:#fff;transform:none}
 .button-dark{background:var(--olive);border-color:var(--olive);color:#fff}
 .button-dark:hover{background:var(--olive-d);border-color:var(--olive-d)}
-.button-light{background:var(--cream);border-color:var(--cream);color:var(--olive-d)}
-.button-light:hover{background:#fff;color:var(--olive-d)}
 .text-button{font-size:12px}
 
 /* navegação */
@@ -101,12 +99,7 @@ body.scrolled .topbar{background:rgba(248,246,240,.96)!important;color:var(--oli
 .pix-panel p{font-size:15px}
 .pix-key{font-size:12px}
 
-/* recado e RSVP */
-.message-card,.message-section .message-card{background:transparent!important;padding:0!important}
-.message-card>p{font-size:17px;color:#d6d9c8}
-.message-card textarea{font-size:16px;background:var(--cream)}
-.message-controls select{font-size:14px}
-.disclaimer{display:none!important}
+/* RSVP */
 .rsvp-intro h2{font-size:clamp(42px,5vw,68px)}
 .rsvp-form label,.rsvp-form legend{font-size:13px;letter-spacing:.04em;color:var(--olive)}
 .rsvp-form input:not([type=radio]),.rsvp-form select,.rsvp-form textarea{font-size:16px;border-bottom-color:var(--line)}

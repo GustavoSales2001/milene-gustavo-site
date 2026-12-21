@@ -102,6 +102,7 @@ model Payment {
   orderId           String
   provider          String
   providerPaymentId String?       @unique
+  reference         String?       @unique
   status            PaymentStatus @default(PENDING)
   amount            Int
   createdAt         DateTime      @default(now())
@@ -111,5 +112,15 @@ model Payment {
   @@index([status, createdAt])
 }
 
-enum OrderStatus { PENDING PAID CANCELLED }
-enum PaymentStatus { PENDING APPROVED REJECTED REFUNDED }
+enum OrderStatus {
+  PENDING
+  PAID
+  CANCELLED
+}
+
+enum PaymentStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  REFUNDED
+}

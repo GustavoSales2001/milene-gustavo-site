@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": { "node": "22.x" },
   "scripts": {
     "dev": "node --watch src/server.js",
     "start": "node src/server.js",
@@ -22,10 +22,11 @@
     "express-rate-limit": "^8.1.0",
     "helmet": "^8.1.0",
     "jsonwebtoken": "^9.0.2",
+    "prisma": "^6.19.0",
+    "qrcode": "1.5.4",
     "zod": "^4.1.12"
   },
   "devDependencies": {
-    "prisma": "^6.19.0",
     "supertest": "^7.1.4"
   }
 }

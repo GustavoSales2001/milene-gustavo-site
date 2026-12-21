@@ -3,8 +3,10 @@
   "version": "1.0.0",
   "private": true,
   "workspaces": ["backend"],
-  "engines": { "node": ">=22" },
+  "engines": { "node": "22.x" },
   "scripts": {
+    "build": "npm run db:generate",
+    "prestart": "npm run db:migrate",
     "start": "npm --workspace backend start",
     "dev": "npm --workspace backend run dev",
     "db:generate": "npm --workspace backend run db:generate",

@@ -1,11 +1,13 @@
 (() => {
   const $ = selector => document.querySelector(selector);
+  const config = window.WEDDING_CONFIG || {};
+  const apiUrl = path => `${(config.apiBaseUrl || "").replace(/\/$/, "")}${path}`;
   const loginPanel = $("#loginPanel"), dashboard = $("#dashboard"), panel = $("#panelContent");
   let activeTab = "rsvps";
   const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
   const money = cents => (Number(cents) / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
   async function request(url, options = {}) {
-    const response = await fetch(url, { credentials: "same-origin", ...options, headers: { "Content-Type": "application/json", ...(options.headers || {}) } });
+    const response = await fetch(apiUrl(url), { credentials: "include", ...options, headers: { "Content-Type": "application/json", ...(options.headers || {}) } });
     if (response.status === 401) { showLogin(); throw new Error("Sua sessão terminou. Entre novamente."); }
     const body = response.status === 204 ? null : await response.json();
     if (!response.ok) throw new Error(body?.error || "Não foi possível carregar os dados.");
@@ -48,7 +50,7 @@
       } else if (name === "orders") {
         const data = await request("/api/admin/orders"); panel.innerHTML = table(["Pedido", "Nome", "Itens", "Total", "Estado", "Criado"], data.map(row => `<tr><td>${escapeHtml(row.publicId)}</td><td>${escapeHtml(row.giverName)}</td><td>${row.items.map(item => `${escapeHtml(item.name)} × ${item.quantity}`).join("<br>")}</td><td>${money(row.totalAmount)}</td><td>${escapeHtml(row.status)}</td><td>${new Date(row.createdAt).toLocaleString("pt-BR")}</td></tr>`));
       } else if (name === "payments") {
-        const data = await request("/api/admin/payments"); panel.innerHTML = table(["Pedido", "Pagador", "Provedor", "Valor", "Estado"], data.map(row => `<tr><td>${escapeHtml(row.order.publicId)}</td><td>${escapeHtml(row.order.giverName)}</td><td>${escapeHtml(row.provider)}</td><td>${money(row.amount)}</td><td>${escapeHtml(row.status)}</td></tr>`));
+        const data = await request("/api/admin/payments"); panel.innerHTML = table(["Pedido", "Referência Pix", "Pagador", "Provedor", "Valor", "Estado"], data.map(row => `<tr><td>${escapeHtml(row.order.publicId)}</td><td>${escapeHtml(row.reference || "—")}</td><td>${escapeHtml(row.order.giverName)}</td><td>${escapeHtml(row.provider)}</td><td>${money(row.amount)}</td><td>${escapeHtml(row.status)}</td></tr>`));
       } else {
         const data = await request("/api/admin/gifts"); panel.innerHTML = table(["ID", "Presente", "Valor", "Disponível", "Salvar"], data.map(row => `<tr><td>${escapeHtml(row.id)}</td><td><input data-name="${escapeHtml(row.id)}" value="${escapeHtml(row.name)}"></td><td><input data-amount="${escapeHtml(row.id)}" type="number" min="1" step="0.01" value="${(row.amount / 100).toFixed(2)}"></td><td><input data-active="${escapeHtml(row.id)}" type="checkbox" ${row.active ? "checked" : ""}></td><td><button data-save-gift="${escapeHtml(row.id)}">Salvar</button></td></tr>`));
         panel.querySelectorAll("[data-save-gift]").forEach(button => button.addEventListener("click", async () => { const id = button.dataset.saveGift; try { await request(`/api/admin/gifts/${id}`, { method: "PATCH", body: JSON.stringify({ name: panel.querySelector(`[data-name="${id}"]`).value, amount: Math.round(Number(panel.querySelector(`[data-amount="${id}"]`).value) * 100), active: panel.querySelector(`[data-active="${id}"]`).checked }) }); $("#adminFeedback").textContent = "Presente atualizado."; await loadTab(name); } catch (error) { $("#adminFeedback").textContent = error.message; } }));

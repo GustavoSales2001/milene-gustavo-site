@@ -8,10 +8,12 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
+import QRCode from "qrcode";
 import { rateLimit } from "express-rate-limit";
 import { z } from "zod";
 import { PrismaClient } from "@prisma/client";
 import { calculateOrder, giftCatalog } from "./catalog.js";
+import { buildStaticPixPayload } from "./pix.js";
 
 export const prisma = new PrismaClient();
 const app = express();
@@ -21,6 +23,17 @@ const sessionSecret = process.env.ADMIN_SESSION_SECRET;
 
 app.disable("x-powered-by");
 app.set("trust proxy", process.env.TRUST_PROXY === "true" ? 1 : false);
+app.use((req, res, next) => {
+  const startedAt = performance.now();
+  req.requestId = crypto.randomUUID();
+  res.setHeader("x-request-id", req.requestId);
+  res.on("finish", () => console.log(JSON.stringify({
+    level: res.statusCode >= 500 ? "error" : res.statusCode >= 400 ? "warn" : "info",
+    event: "http_request", requestId: req.requestId, method: req.method,
+    path: req.path, status: res.statusCode, durationMs: Math.round(performance.now() - startedAt)
+  })));
+  next();
+});
 app.use(helmet());
 app.use(cors({ origin(origin, callback) {
   if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
@@ -94,12 +107,34 @@ app.post("/api/messages", publicWriteLimit, asyncRoute(async (req, res) => {
 app.post("/api/orders", publicWriteLimit, asyncRoute(async (req, res) => {
   const parsed = orderSchema.safeParse(req.body);
   if (!parsed.success) return res.status(400).json({ error: "Confira os dados do pedido.", details: parsed.error.flatten().fieldErrors });
-  const normalized = calculateOrder(parsed.data.items);
-  const order = await prisma.order.create({ data: {
-    giverName: parsed.data.giverName, note: parsed.data.note || null, totalAmount: normalized.totalAmount,
-    items: { create: normalized.items }
-  }, select: { publicId: true, totalAmount: true, status: true } });
-  res.status(201).json({ orderId: order.publicId, total: order.totalAmount / 100, status: order.status, paymentAvailable: false });
+  let normalized;
+  try { normalized = calculateOrder(parsed.data.items); }
+  catch { return res.status(400).json({ error: "Há um presente indisponível ou um valor inválido no pedido." }); }
+
+  const pixEnabled = process.env.PIX_QR_ENABLED === "true";
+  const created = await prisma.$transaction(async tx => {
+    const order = await tx.order.create({ data: {
+      giverName: parsed.data.giverName, note: parsed.data.note || null, totalAmount: normalized.totalAmount,
+      items: { create: normalized.items }
+    }, select: { id: true, publicId: true, totalAmount: true, status: true } });
+    if (!pixEnabled) return { order, payment: null };
+
+    const reference = order.publicId.replace(/[^A-Za-z0-9]/g, "").slice(0, 25);
+    const pixCopyPaste = buildStaticPixPayload({
+      key: process.env.PIX_KEY, amountCents: order.totalAmount, txid: reference,
+      merchantName: process.env.PIX_MERCHANT_NAME, merchantCity: process.env.PIX_MERCHANT_CITY
+    });
+    const qrCodeDataUrl = await QRCode.toDataURL(pixCopyPaste, { errorCorrectionLevel: "M", margin: 2, width: 360 });
+    await tx.payment.create({ data: {
+      orderId: order.id, provider: "PIX_STATIC", reference, amount: order.totalAmount
+    } });
+    return { order, payment: { method: "PIX", status: "PENDING", reference, pixCopyPaste, qrCodeDataUrl } };
+  });
+  console.log(JSON.stringify({ event: "order_created", requestId: req.requestId, orderId: created.order.publicId, amountCents: created.order.totalAmount, pixQrCreated: Boolean(created.payment) }));
+  res.status(201).json({
+    orderId: created.order.publicId, total: created.order.totalAmount / 100,
+    status: created.order.status, paymentAvailable: Boolean(created.payment), payment: created.payment
+  });
 }));
 
 app.post("/api/payments/mercadopago/webhook", asyncRoute(async (req, res) => {
@@ -127,10 +162,10 @@ app.post("/api/admin/login", adminLoginLimit, asyncRoute(async (req, res) => {
   const admin = await prisma.adminUser.findUnique({ where: { email: parsed.data.email.toLowerCase() } });
   if (!admin || !(await bcrypt.compare(parsed.data.password, admin.passwordHash))) return res.status(401).json({ error: "Credenciais inválidas." });
   const token = jwt.sign({ sub: admin.email, role: "admin" }, sessionSecret, { expiresIn: "8h", algorithm: "HS256" });
-  res.cookie("mg_admin", token, { httpOnly: true, secure: production, sameSite: "strict", maxAge: 8 * 60 * 60 * 1000, path: "/" });
+  res.cookie("mg_admin", token, { httpOnly: true, secure: production, sameSite: production ? "none" : "strict", maxAge: 8 * 60 * 60 * 1000, path: "/" });
   res.json({ authenticated: true });
 }));
-app.post("/api/admin/logout", (_req, res) => { res.clearCookie("mg_admin", { httpOnly: true, secure: production, sameSite: "strict", path: "/" }); res.sendStatus(204); });
+app.post("/api/admin/logout", (_req, res) => { res.clearCookie("mg_admin", { httpOnly: true, secure: production, sameSite: production ? "none" : "strict", path: "/" }); res.sendStatus(204); });
 app.get("/api/admin/me", requireSession, (req, res) => res.json({ email: req.admin.sub }));
 
 app.use("/api/admin", requireSession);
@@ -173,11 +208,11 @@ app.get("/", (_req, res) => res.sendFile(path.join(projectRoot, "index.html")));
 app.get("/admin.html", (_req, res) => res.sendFile(path.join(projectRoot, "admin.html")));
 app.use("/assets", express.static(path.join(projectRoot, "assets"), { dotfiles: "deny", index: false }));
 app.use((req, res) => res.status(404).json({ error: "Rota não encontrada." }));
-app.use((error, _req, res, _next) => {
+app.use((error, req, res, _next) => {
   if (error?.code === "P2002") return res.status(409).json({ error: "Este registro já existe." });
   if (error?.code === "P2025") return res.status(404).json({ error: "Registro não encontrado." });
   if (error?.message === "Origin not allowed") return res.status(403).json({ error: "Origem não autorizada." });
-  console.error("api_error", { name: error?.name, code: error?.code });
+  console.error(JSON.stringify({ level: "error", event: "api_error", requestId: req.requestId, name: error?.name, code: error?.code }));
   res.status(500).json({ error: "Ocorreu um erro interno." });
 });
 
@@ -185,16 +220,26 @@ export { app };
 
 if (process.env.NODE_ENV !== "test") {
   const port = Number(process.env.PORT) || 3000;
-  app.listen(port, async () => {
-    try {
-      for (const gift of giftCatalog) await prisma.gift.upsert({ where: { id: gift.id }, create: gift, update: {} });
-      if (process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD_HASH) {
-        await prisma.adminUser.upsert({ where: { email: process.env.ADMIN_EMAIL.toLowerCase() }, create: { email: process.env.ADMIN_EMAIL.toLowerCase(), passwordHash: process.env.ADMIN_PASSWORD_HASH }, update: { passwordHash: process.env.ADMIN_PASSWORD_HASH } });
-      }
-      console.log(`api_listening port=${port}`);
-    } catch (error) {
-      console.error("startup_seed_failed", { code: error?.code });
-      process.exitCode = 1;
+  async function start() {
+    if (process.env.PIX_QR_ENABLED === "true") {
+      if (!process.env.PIX_KEY) throw Object.assign(new Error(), { code: "PIX_KEY_REQUIRED" });
+      try {
+        buildStaticPixPayload({ key: process.env.PIX_KEY, amountCents: 100, txid: "configcheck", merchantName: process.env.PIX_MERCHANT_NAME, merchantCity: process.env.PIX_MERCHANT_CITY });
+      } catch { throw Object.assign(new Error(), { code: "PIX_CONFIG_INVALID" }); }
     }
+    for (const gift of giftCatalog) await prisma.gift.upsert({ where: { id: gift.id }, create: gift, update: {} });
+    if (process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD_HASH) {
+      await prisma.adminUser.upsert({ where: { email: process.env.ADMIN_EMAIL.toLowerCase() }, create: { email: process.env.ADMIN_EMAIL.toLowerCase(), passwordHash: process.env.ADMIN_PASSWORD_HASH }, update: { passwordHash: process.env.ADMIN_PASSWORD_HASH } });
+    }
+    const server = app.listen(port, () => console.log(JSON.stringify({ event: "api_listening", port, pixQrEnabled: process.env.PIX_QR_ENABLED === "true" })));
+    for (const signal of ["SIGTERM", "SIGINT"]) process.once(signal, () => server.close(async () => {
+      await prisma.$disconnect();
+      process.exit(0);
+    }));
+  }
+  start().catch(async error => {
+    console.error(JSON.stringify({ level: "error", event: "startup_failed", name: error?.name, code: error?.code }));
+    await prisma.$disconnect();
+    process.exit(1);
   });
 }

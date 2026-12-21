@@ -11,7 +11,7 @@ Site de casamento com frontend preservado e API Node.js/Express, PostgreSQL e Pr
 
 ## Requisitos e instalação local
 
-Use Node.js 22 LTS ou superior e PostgreSQL 14 ou superior.
+Use Node.js 22 LTS e PostgreSQL 14 ou superior.
 
 ```sh
 npm install
@@ -37,6 +37,10 @@ Abra `http://localhost:3000`. A API e os arquivos do site são servidos pelo mes
 | `ADMIN_SESSION_SECRET` | Segredo aleatório longo para assinar sessões administrativas. |
 | `MERCADOPAGO_ACCESS_TOKEN` | Reservado para a integração de checkout hospedado. Ainda não usado para criar cobranças. |
 | `MERCADOPAGO_WEBHOOK_SECRET` | Segredo de assinatura do webhook do Mercado Pago. |
+| `PIX_QR_ENABLED` | Habilita QR Pix estático por pedido somente quando `true`. O padrão é desligado. |
+| `PIX_KEY` | Chave Pix de recebimento; configure somente como variável secreta no Railway. |
+| `PIX_MERCHANT_NAME` | Nome apresentado no payload Pix (até 25 caracteres). O Itaú pode exibir o nome oficial da chave. |
+| `PIX_MERCHANT_CITY` | Cidade do recebedor (até 15 caracteres). |
 | `NODE_ENV` | Defina `production` no deploy para ativar cookie `Secure`. |
 
 Gere hash e segredo localmente, sem os adicionar ao Git:
@@ -65,17 +69,20 @@ O catálogo inicial é semeado na inicialização e as mudanças administrativas
 
 ## Railway e domínio
 
-1. Crie um projeto Railway com PostgreSQL e conecte este repositório.
-2. Configure `DATABASE_URL` usando a referência do serviço PostgreSQL, além de `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH` e `ADMIN_SESSION_SECRET`.
-3. Configure o domínio público e, se a origem do site for diferente da API, preencha `CORS_ORIGINS` com o domínio HTTPS exato.
-4. O `railway.json` aplica migrations antes de iniciar `npm start`; o health check usa `/health`.
-5. Adicione o domínio personalizado em Settings → Domains no serviço web e configure os registros DNS indicados pela Railway. Depois da propagação, use somente HTTPS.
+1. Crie um projeto Railway, adicione PostgreSQL e conecte este repositório usando a raiz do projeto (onde está `railway.json`).
+2. No serviço web, configure `NODE_ENV=production`, `DATABASE_URL` com a referência do PostgreSQL (`${{Postgres.DATABASE_URL}}`), `TRUST_PROXY=true`, `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH` e `ADMIN_SESSION_SECRET`.
+3. Para o teste Pix, configure `PIX_QR_ENABLED=true`, `PIX_KEY` com a chave Itaú da conta que receberá, além de `PIX_MERCHANT_NAME` e `PIX_MERCHANT_CITY`. Nunca adicione a chave ao JavaScript do site, ao Git ou a este README.
+4. `railpack.json` fixa Node 22; o build executa `npm run build` para gerar o Prisma Client. `npm start` aplica as migrations antes de abrir a porta HTTP. Configure `/health` como health check nas configurações do serviço; `railway.json` mantém essa configuração para serviços existentes que ainda aceitam Config as Code. Os eventos JSON (`api_listening`, `http_request`, `order_created` e `api_error`) aparecem em Deployments → Logs; não registram nomes, telefone, mensagem, chave Pix ou corpo das requisições.
+5. O backend também serve `index.html` e `admin.html`. Para o primeiro teste, use o domínio Railway como endereço do site para manter API e painel no mesmo domínio. Se hospedar o frontend separado, configure `apiBaseUrl` em `assets/js/config.js` com a URL HTTPS do backend e `CORS_ORIGINS` com a origem HTTPS exata do site.
+6. Adicione o domínio personalizado em Settings → Domains e configure os registros DNS indicados pela Railway. Depois da propagação, use somente HTTPS.
 
 Nunca publique arquivos `.env`, tokens ou hashes privados. `.gitignore` exclui os arquivos de ambiente.
 
 ## Pagamentos e pendências externas
 
-Os pedidos são armazenados com estado `PENDING`. Não há cobrança criada e o navegador não pode marcar um pedido como pago. A integração Mercado Pago depende das credenciais dos noivos e ainda precisa implementar criação de checkout, consulta server-to-server do pagamento notificado e testes do webhook no ambiente sandbox antes de ativar pagamentos.
+Quando `PIX_QR_ENABLED=true`, o servidor monta um QR Pix estático com o valor calculado pelo catálogo do backend e uma referência por pedido. O app Itaú pode ler o QR, mas a geração não usa uma API Itaú nem verifica o crédito. O Pix é uma transferência real para `PIX_KEY`, não é sandbox: confira o favorecido e o valor antes de pagar. O pedido e o pagamento ficam `PENDING`; confirmem o crédito no app Itaú e não considerem o pedido pago automaticamente. Ainda não há webhook nem reconciliação automática. Mantenha `PIX_QR_ENABLED=false` até configurar a chave correta e estarem prontos para receber transferências reais.
+
+A integração Mercado Pago segue desabilitada; criar checkout e verificar notificações exige implementar consulta server-to-server da API oficial e testes sandbox antes de ativar pagamentos.
 
 O painel protege consultas e mudanças com autenticação do servidor. As mensagens começam ocultas e precisam de aprovação. Dados de telefone e observações de convidados são pessoais; defina quem terá acesso e um prazo de retenção operacional compatível com a LGPD antes de abrir as confirmações ao público.
 

@@ -256,6 +256,7 @@
     if (!input.value.trim() || !Number.isFinite(amount) || amount < 1 || amount > 100000) { input.setCustomValidity("Informe um valor entre R$ 1,00 e R$ 100.000,00."); input.reportValidity(); return; }
     input.setCustomValidity(""); addItem({ id: "contribuicao-livre", name: "Contribuição livre", value: Math.round(amount * 100) / 100, icon: null }); input.value = "";
   });
+  let orderRecorded = false;
   $("#giftCheckout")?.addEventListener("click", () => {
     if (!cart.length) { announce("Adicione um presente ao carrinho para continuar."); return; }
     const giver = $("#giverName");
@@ -275,10 +276,17 @@
     const note = $("#giftNote").value.trim();
     $("#checkoutIdentity").textContent = note ? `${giver.value.trim()} · “${note}”` : giver.value.trim();
     $("#checkoutOrderFeedback").textContent = "";
+    $("#pixPayment").hidden = true;
+    $("#pixQrImage").removeAttribute("src");
+    $("#pixCopyPaste").value = "";
+    $("#createOrder").disabled = false;
+    $("#createOrder").textContent = "Gerar QR Code Pix";
+    orderRecorded = false;
     $("#checkoutDialog").showModal();
   });
   $("#createOrder")?.addEventListener("click", async event => {
     const button = event.currentTarget, feedback = $("#checkoutOrderFeedback");
+    if (orderRecorded) return;
     button.disabled = true; feedback.textContent = "Registrando pedido…";
     try {
       const response = await fetch(apiUrl("/api/orders"), {
@@ -287,9 +295,24 @@
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Não foi possível registrar o pedido.");
-      feedback.textContent = `Pedido ${result.orderId} registrado. Total ${money(result.total)}. Pagamento pendente; nenhuma cobrança foi iniciada.`;
+      orderRecorded = true;
+      if (result.paymentAvailable && result.payment?.qrCodeDataUrl && result.payment?.pixCopyPaste) {
+        $("#pixQrImage").src = result.payment.qrCodeDataUrl;
+        $("#pixCopyPaste").value = result.payment.pixCopyPaste;
+        $("#pixPayment").hidden = false;
+        feedback.textContent = `Pedido ${result.orderId} registrado. Total ${money(result.total)}. Aguarde a confirmação manual do Pix.`;
+      } else {
+        feedback.textContent = `Pedido ${result.orderId} registrado. Total ${money(result.total)}. QR Pix ainda não está habilitado no servidor.`;
+      }
+      button.textContent = "Pedido registrado";
     } catch (error) { feedback.textContent = `${error.message} Confira a conexão e tente novamente.`; }
-    finally { button.disabled = false; }
+    finally { button.disabled = orderRecorded; }
+  });
+  $("#copyPixCode")?.addEventListener("click", async () => {
+    const code = $("#pixCopyPaste").value;
+    if (!code) return;
+    try { await navigator.clipboard.writeText(code); $("#checkoutOrderFeedback").textContent = "Pix copia e cola copiado."; }
+    catch { $("#pixCopyPaste").select(); document.execCommand("copy"); $("#checkoutOrderFeedback").textContent = "Pix copia e cola selecionado para copiar."; }
   });
   $("#closeCheckout")?.addEventListener("click", () => $("#checkoutDialog").close());
   $(".checkout-close")?.addEventListener("click", () => $("#checkoutDialog").close());

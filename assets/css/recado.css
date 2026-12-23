@@ -2,9 +2,9 @@
 @property --rc-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 
 .recado {
-  --rc-bg: #2e3327; --rc-ink: #f4efe6; --rc-muted: rgba(244,239,230,.7);
-  --rc-line: rgba(244,239,230,.18); --rc-gold: #dcc399; --rc-brown: #7a5b3d;
-  --rc-paper: #f7f3ea; --rc-paper-ink: #2f2a22; --rc-alert: #f0b49c;
+  --rc-bg: #42051f; --rc-ink: #f4f1e8; --rc-muted: rgba(244,241,232,.72);
+  --rc-line: rgba(244,241,232,.18); --rc-gold: #d9c8a8; --rc-brown: #68764d;
+  --rc-paper: #f4f1e8; --rc-paper-ink: #33292b; --rc-alert: #d88d7a;
   --rc-serif: "Cormorant Garamond", "EB Garamond", Georgia, serif;
   --rc-sans: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
   --rc-ease: cubic-bezier(.22,1,.36,1);
